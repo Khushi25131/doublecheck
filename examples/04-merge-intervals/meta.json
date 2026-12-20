@@ -1,0 +1,8 @@
+{
+  "title": "Merge Intervals",
+  "language": "javascript",
+  "style": "LeetCode-style function",
+  "expect": "BUG_FOUND",
+  "bug": "Uses s < lastEnd instead of s <= lastEnd, so touching intervals like [1,4] and [4,5] are not merged, even though the statement says they must be.",
+  "teaches": "Boundary condition (< vs <=)"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "doublecheck",
+  "version": "1.0.0",
+  "description": "A second-opinion verifier that proves AI-written code wrong by running it: GenAI writes independent reference solutions and adversarial tests, a sandbox runs everything, and every bug comes with a minimal reproducible input explained in English and Hindi.",
+  "main": "src/server.js",
+  "bin": {
+    "doublecheck": "bin/doublecheck.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test --test-concurrency=1",
+    "check": "node bin/doublecheck.js",
+    "examples": "node bin/doublecheck.js examples",
+    "sandbox:build": "docker build -t doublecheck-sandbox sandbox",
+    "bench:new": "node scripts/new-problem.js",
+    "bench:collect": "node scripts/collect-solutions.js",
+    "bench:run": "node scripts/run-bench.js",
+    "bench:report": "node scripts/report.js"
+  },
+  "keywords": [
+    "genai",
+    "llm",
+    "testing",
+    "differential-testing",
+    "code-verification",
+    "ghci",
+    "hackathon"
+  ],
+  "author": "Khushi Kumari",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "mongoose": "^9.13.6"
+  }
+}

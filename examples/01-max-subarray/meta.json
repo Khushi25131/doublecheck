@@ -1,0 +1,8 @@
+{
+  "title": "Maximum Subarray Sum",
+  "language": "java",
+  "style": "LeetCode-style method",
+  "expect": "BUG_FOUND",
+  "bug": "best starts at 0, so an all-negative array returns 0 instead of its largest element. Both examples still pass.",
+  "teaches": "Wrong initial value"
+}

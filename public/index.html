@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DoubleCheck — prove AI-written code wrong by running it</title>
+  <meta name="description" content="Paste a problem and the code an AI wrote. DoubleCheck runs it against two independently written reference solutions and shows the smallest input where it breaks, explained in English and Hindi.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to the checker</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./" aria-label="DoubleCheck home">
+        <svg class="brand-mark" viewBox="0 0 44 28" aria-hidden="true" focusable="false">
+          <path d="M3 15 L10 22 L24 5" />
+          <path d="M18 18 L22 22 L40 3" />
+        </svg>
+        <span class="brand-name">DoubleCheck</span>
+      </a>
+      <p class="tagline" data-i18n="tagline">Prove AI-written code wrong by running it.</p>
+      <div class="top-tools">
+        <div class="lang-switch" role="group" aria-label="Language / भाषा">
+          <button type="button" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap status-row">
+      <p id="status" class="status" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title" data-i18n="introTitle">Your AI's code passes the examples. Does it pass everything else?</h1>
+      <p data-i18n="introBody">Paste the problem and the code. DoubleCheck asks a GenAI model to write two separate, slow-but-obviously-correct solutions and a test generator, runs all three programs in a locked sandbox on hundreds of tricky inputs, and shows you the smallest input where your code gives a different answer.</p>
+    </section>
+
+    <section class="examples" aria-labelledby="ex-title">
+      <h2 id="ex-title" class="small-heading" data-i18n="examplesTitle">Try a built-in example</h2>
+      <p class="hint" data-i18n="examplesHint">These run offline with pre-generated references, so they work without an API key.</p>
+      <div id="examples" class="example-list"></div>
+    </section>
+
+    <form id="form" class="composer" novalidate>
+      <div class="field">
+        <label for="problem" data-i18n="problemLabel">Problem statement</label>
+        <textarea id="problem" name="problem" rows="16" spellcheck="true" data-i18n-placeholder="problemPlaceholder" placeholder="Paste the full question, including constraints and examples."></textarea>
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <label for="code" data-i18n="codeLabel">Code written by AI</label>
+          <label class="inline-select">
+            <span class="visually-hidden" data-i18n="languageLabel">Language</span>
+            <select id="language" name="language">
+              <option value="auto" data-i18n="langAuto">Detect language</option>
+              <option value="java">Java</option>
+              <option value="javascript">JavaScript</option>
+            </select>
+          </label>
+        </div>
+        <textarea id="code" name="code" rows="16" class="code" spellcheck="false" autocapitalize="off" autocomplete="off" data-i18n-placeholder="codePlaceholder" placeholder="LeetCode-style (class Solution / a function) or a full program that reads input."></textarea>
+        <p class="hint" data-i18n="tabHint">Tab inserts spaces. Press Esc, then Tab, to leave the editor.</p>
+      </div>
+
+      <details class="options">
+        <summary data-i18n="moreOptions">More options</summary>
+        <div class="options-grid">
+          <label><span data-i18n="optTests">Random tests</span>
+            <input id="tests" type="number" min="20" max="2000" step="10" value="300" inputmode="numeric">
+          </label>
+          <label><span data-i18n="optSeed">Seed (same seed, same tests)</span>
+            <input id="seed" type="number" min="0" value="2027" inputmode="numeric">
+          </label>
+          <label><span data-i18n="optFunction">Function to test (optional)</span>
+            <input id="functionName" type="text" placeholder="e.g. maxSubArray" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button id="run" type="submit" class="primary" data-i18n="runButton">Check this code</button>
+        <p class="hint" data-i18n="privacy">Your code runs in an isolated sandbox. The problem statement is sent to the configured GenAI model; your code is not shown to the models that write the references.</p>
+      </div>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+    </form>
+
+    <section id="progress" class="progress" hidden aria-labelledby="progress-title">
+      <h2 id="progress-title" class="small-heading" data-i18n="progressTitle">Checking</h2>
+      <ol id="stages" class="stages"></ol>
+      <p id="counter" class="counter" aria-live="polite"></p>
+    </section>
+
+    <section id="result" class="result" hidden aria-labelledby="verdict-title" tabindex="-1">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <p id="result-title" class="sheet-title"></p>
+            <h2 id="verdict-title" class="verdict-line"></h2>
+          </div>
+          <p id="stamp" class="stamp" aria-hidden="true"></p>
+        </div>
+
+        <div id="evidence" class="evidence"></div>
+
+        <div id="explain" class="explain" hidden>
+          <div class="explain-tabs" role="tablist" aria-label="Explanation language">
+            <button type="button" role="tab" id="tab-en" aria-controls="explain-body" aria-selected="true" data-xlang="en">English</button>
+            <button type="button" role="tab" id="tab-hi" aria-controls="explain-body" aria-selected="false" data-xlang="hi" lang="hi">हिन्दी</button>
+          </div>
+          <div id="explain-body" role="tabpanel" class="explain-body"></div>
+        </div>
+
+        <dl id="facts" class="facts"></dl>
+
+        <div id="more" class="more"></div>
+
+        <div class="sheet-actions">
+          <a id="dl-md" class="button" href="#" download data-i18n="downloadMd">Download report (Markdown)</a>
+          <a id="dl-json" class="button quiet" href="#" download data-i18n="downloadJson">Download full data (JSON)</a>
+          <button id="copy-link" type="button" class="button quiet" data-i18n="copyLink">Copy link to this result</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="history" aria-labelledby="history-title">
+      <h2 id="history-title" class="small-heading" data-i18n="historyTitle">Recent checks</h2>
+      <ul id="history" class="history-list"></ul>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title" data-i18n="howTitle">How a check works</h2>
+      <ol class="how-steps">
+        <li><strong data-i18n="how1t">Read the problem.</strong> <span data-i18n="how1">A GenAI model turns the statement into a precise spec: input format, constraints and the official examples.</span></li>
+        <li><strong data-i18n="how2t">Write two references and a test generator.</strong> <span data-i18n="how2">Two slow, obviously-correct solutions are written separately, without ever seeing your code, plus a generator for edge cases and random inputs that checks every input against the constraints.</span></li>
+        <li><strong data-i18n="how3t">Run everything in a sandbox.</strong> <span data-i18n="how3">Your code and both references run in a container with no network, a read-only file system and strict time and memory limits.</span></li>
+        <li><strong data-i18n="how4t">Vote.</strong> <span data-i18n="how4">A bug is reported only when both references agree with each other and disagree with your code. If a reference fails the statement's own examples, it is rewritten.</span></li>
+        <li><strong data-i18n="how5t">Shrink and explain.</strong> <span data-i18n="how5">The failing input is shrunk to the smallest version that still fails, then explained in English and Hindi.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p data-i18n="footer">DoubleCheck was built for the GHCI 27 Hackathon, problem statement 3: Break the Machine. Evidence, not opinion: every reported bug comes with an input you can re-run.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "title": "Maximum Pair Product",
+  "language": "java",
+  "style": "Full program (stdin/stdout)",
+  "expect": "BUG_FOUND",
+  "bug": "a[0] * a[1] is computed in int and overflows before it is stored in a long. The examples are small, so they pass.",
+  "teaches": "Integer overflow"
+}

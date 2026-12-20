@@ -1,0 +1,8 @@
+{
+  "title": "Subarray Sum Equals K (correct solution)",
+  "language": "java",
+  "style": "LeetCode-style method",
+  "expect": "NO_BUG_FOUND",
+  "bug": "None. This solution is correct, so DoubleCheck should find no counterexample. It shows the tool does not raise false alarms on correct code.",
+  "teaches": "No false alarm on correct code"
+}

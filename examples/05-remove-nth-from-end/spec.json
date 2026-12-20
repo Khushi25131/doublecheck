@@ -1,0 +1,18 @@
+{
+  "title": "Remove N-th Node From End of List",
+  "functionName": "removeNthFromEnd",
+  "params": [{ "name": "head", "type": "ListNode" }, { "name": "n", "type": "int" }],
+  "returnType": "ListNode",
+  "inPlaceParam": null,
+  "inputFormat": "A linked list (as an array of values) and n.",
+  "outputFormat": "The list after removing the n-th node from the end.",
+  "constraints": ["1 <= sz <= 30", "0 <= Node.val <= 100", "1 <= n <= sz"],
+  "samples": [
+    { "input": [[1, 2, 3, 4, 5], 2], "output": [1, 2, 3, 5] },
+    { "input": [[1, 2], 1], "output": [1] }
+  ],
+  "comparison": "exact",
+  "caseInsensitive": false,
+  "multipleValidAnswers": false,
+  "timeLimitMs": 2000
+}

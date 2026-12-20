@@ -1,0 +1,8 @@
+{
+  "title": "Remove N-th Node From End",
+  "language": "java",
+  "style": "LeetCode-style method with ListNode",
+  "expect": "BUG_FOUND",
+  "bug": "When n equals the list length (remove the head), fast becomes null and fast.next throws NullPointerException. Needs a dummy node.",
+  "teaches": "Null pointer at the head of a list"
+}

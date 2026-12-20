@@ -1,0 +1,8 @@
+{
+  "title": "Integer Square Root",
+  "language": "javascript",
+  "style": "LeetCode-style function",
+  "expect": "BUG_FOUND",
+  "bug": "lo = mid never moves when hi = lo + 1, so the loop spins forever (x = 1, 2, 3 ...). Both examples finish, so a quick check looks fine.",
+  "teaches": "Infinite loop in binary search"
+}

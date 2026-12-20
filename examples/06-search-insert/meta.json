@@ -1,0 +1,8 @@
+{
+  "title": "Search Insert Position",
+  "language": "javascript",
+  "style": "Full program (stdin/stdout)",
+  "expect": "BUG_FOUND",
+  "bug": "hi starts at n - 1, so a target larger than every element returns n - 1 instead of n. Both examples pass.",
+  "teaches": "Binary-search boundary"
+}

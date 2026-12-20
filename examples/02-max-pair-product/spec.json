@@ -1,0 +1,14 @@
+{
+  "title": "Maximum Pair Product",
+  "inputFormat": "n on the first line, then n integers on the second line.",
+  "outputFormat": "One integer: the maximum product of two elements with different indices.",
+  "constraints": ["2 <= n <= 2*10^5", "-10^9 <= a[i] <= 10^9"],
+  "samples": [
+    { "input": "4\n1 5 -2 3\n", "output": "15" },
+    { "input": "3\n-4 -3 2\n", "output": "12" }
+  ],
+  "comparison": "exact",
+  "caseInsensitive": false,
+  "multipleValidAnswers": false,
+  "timeLimitMs": 2000
+}

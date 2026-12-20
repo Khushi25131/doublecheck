@@ -1,0 +1,8 @@
+{
+  "title": "Longest Substring Without Repeating Characters",
+  "language": "javascript",
+  "style": "LeetCode-style function",
+  "expect": "BUG_FOUND",
+  "bug": "left jumps back to an old occurrence (e.g. \"abba\"): it should be left = max(left, last + 1). All three examples pass.",
+  "teaches": "Sliding-window pointer moves backwards"
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Integer Square Root",
+  "functionName": "mySqrt",
+  "params": [{ "name": "x", "type": "int" }],
+  "returnType": "int",
+  "inPlaceParam": null,
+  "inputFormat": "A non-negative integer x.",
+  "outputFormat": "floor(sqrt(x)).",
+  "constraints": ["0 <= x <= 2^31 - 1"],
+  "samples": [
+    { "input": [4], "output": 2 },
+    { "input": [0], "output": 0 }
+  ],
+  "comparison": "exact",
+  "caseInsensitive": false,
+  "multipleValidAnswers": false,
+  "timeLimitMs": 2000
+}

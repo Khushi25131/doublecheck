@@ -1,0 +1,19 @@
+{
+  "title": "Longest Substring Without Repeating Characters",
+  "functionName": "lengthOfLongestSubstring",
+  "params": [{ "name": "s", "type": "String" }],
+  "returnType": "int",
+  "inPlaceParam": null,
+  "inputFormat": "A string s.",
+  "outputFormat": "Length of the longest substring with all distinct characters.",
+  "constraints": ["0 <= s.length <= 5*10^4", "s has printable ASCII characters"],
+  "samples": [
+    { "input": ["abcabcbb"], "output": 3 },
+    { "input": ["bbbbb"], "output": 1 },
+    { "input": ["pwwkew"], "output": 3 }
+  ],
+  "comparison": "exact",
+  "caseInsensitive": false,
+  "multipleValidAnswers": false,
+  "timeLimitMs": 2000
+}
