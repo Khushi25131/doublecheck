@@ -19,6 +19,7 @@ const artifacts = require('./artifacts');
 const SIZES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 2, 3, 4, 5, 6, 3, 4, 5, 8, 10];
 const MAX_CODE = 100 * 1024;
 const MAX_PROBLEM = 40 * 1024;
+const MAX_SMALL_INPUT = 2000; // characters of JSON per random/edge input
 
 class UserError extends Error {}
 
@@ -140,15 +141,26 @@ class Engine {
     };
     const testsInfo = await stage('tests', async () => {
       let g = await genOnce(generator);
-      const usable = (x) => (x.tests || []).filter((t) => t.valid && t.kind !== 'max').length;
-      if ((g.status !== 'ok' || usable(g) < Math.min(10, count)) && !(preset && preset.generator) && this.llm.configured) {
+      // Random/edge inputs must stay small: the references are brute force.
+      const small = (t) => t.kind === 'max' || String(t.input).length <= MAX_SMALL_INPUT;
+      const usable = (x) => (x.tests || []).filter((t) => t.valid && t.kind !== 'max' && small(t)).length;
+      const oversized = (x) => (x.tests || []).filter((t) => t.valid && t.kind === 'random' && !small(t)).length;
+      const randomCount = (x) => (x.tests || []).filter((t) => t.kind === 'random').length;
+      const tooBig = (x) => randomCount(x) > 0 && oversized(x) > 0.3 * randomCount(x);
+      if ((g.status !== 'ok' || usable(g) < Math.min(10, count) || tooBig(g)) && !(preset && preset.generator) && this.llm.configured) {
         const invalid = (g.tests || []).filter((t) => !t.valid).length;
-        const feedback = g.status !== 'ok' ? g.error : `${invalid} of ${(g.tests || []).length} inputs failed your own validate()${g.errorSamples && g.errorSamples.length ? '; errors: ' + g.errorSamples.join(' | ') : ''}`;
-        const fixed = await artifacts.makeGenerator(this.llm, { problem, spec, feedback });
+        const problems = [];
+        if (g.status !== 'ok') problems.push(g.error);
+        if (invalid) problems.push(`${invalid} of ${(g.tests || []).length} inputs failed your own validate()${g.errorSamples && g.errorSamples.length ? '; errors: ' + g.errorSamples.join(' | ') : ''}`);
+        if (tooBig(g)) problems.push(`${oversized(g)} of ${randomCount(g)} inputs from generate() were far too large (over ${MAX_SMALL_INPUT} characters of JSON). generate(rng, size) must keep every collection, string and node count at most size (size is 1 to 10). Never scale size up (no size * 1000); large inputs belong only in maxCase()`);
+        const fixed = await artifacts.makeGenerator(this.llm, { problem, spec, feedback: problems.join('. ') || 'too few usable inputs' });
         generator = fixed.code;
         g = await genOnce(generator);
-        notes.push('The test generator was regenerated once after a self-check failed.');
+        notes.push('The test generator was regenerated once after a self-check failed' + (problems.length ? ': ' + problems.map((x) => x.split(':')[0].split(' (')[0]).join('; ') : '') + '.');
       }
+      const droppedOversized = (g.tests || []).filter((t) => t.valid && t.kind !== 'max' && !small(t)).length;
+      if (droppedOversized) notes.push(`${droppedOversized} generated inputs were larger than ${MAX_SMALL_INPUT} characters and were skipped (references are brute force; large inputs are only used for the speed check).`);
+      g.tests = (g.tests || []).filter(small);
       const all = g.tests || [];
       const tests = [];
       spec.samples.forEach((s, k) => {
@@ -163,6 +175,7 @@ class Engine {
       return {
         tests, maxTests,
         dropped: all.filter((t) => !t.valid).length,
+        droppedOversized,
         generatorErrors: g.errors || 0,
         generatorStatus: g.status, generatorError: g.error || null,
       };
@@ -317,7 +330,7 @@ class Engine {
         B: { status: refs.B.status, fixes: refs.B.fixes, usable: !!usableB },
         agreement: st.bothOk ? st.refAgree / st.bothOk : null,
       },
-      stats: Object.assign({ tests: countKinds(tests), maxTests: maxTests.length, droppedInvalid: testsInfo.dropped, generatorErrors: testsInfo.generatorErrors }, st),
+      stats: Object.assign({ tests: countKinds(tests), maxTests: maxTests.length, droppedInvalid: testsInfo.dropped, droppedOversized: testsInfo.droppedOversized, generatorErrors: testsInfo.generatorErrors }, st),
       timings, t0,
     }));
   }

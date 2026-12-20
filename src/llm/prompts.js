@@ -139,6 +139,8 @@ rng.int(lo, hi) inclusive; rng.intEdge(lo, hi) like int but often returns lo, hi
 rng.float(lo, hi); rng.bool(p); rng.pick(array); rng.shuffle(array); rng.array(n, i => value);
 rng.string(n, alphabet); rng.permutation(n) (1..n shuffled); rng.distinctInts(n, lo, hi).
 
+SIZE RULE (most important): generate() is called about 300 times with size = 1..10, and every input it returns is fed to a slow brute-force solution. Every array, string, list, tree and number-of-items in an input from generate() or edgeCases() MUST have length at most size (and never more than 12). Never multiply size (no size * 1000) and never use the maximum constraint length there. Only maxCase() builds large inputs.
+
 How to find bugs:
 - generate(): keep collection lengths / string lengths / node counts between 1 (or the minimum allowed) and size. Mix small value ranges (to force duplicates, ties and collisions) with extreme values from the constraints (to expose integer overflow), e.g. choose the value range at random per test.
 - edgeCases(): minimum sizes, single element, all equal, all negative, zeros, sorted / reverse sorted, extreme values (max and min allowed), off-by-one boundaries, and anything the statement hints at. Keep them small (at most 12 elements) except when testing extreme VALUES.

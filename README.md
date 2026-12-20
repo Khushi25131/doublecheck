@@ -164,7 +164,7 @@ src/store/                MongoDB or in-memory storage
 public/                   web interface (no build step), English + Hindi
 examples/                 8 built-in examples with pre-generated references
 bench/, scripts/          reproducible benchmark
-test/                     43 tests: unit, sandbox isolation, GenAI pipeline with a scripted model, API
+test/                     44 tests: unit, sandbox isolation, GenAI pipeline with a scripted model, API
 ```
 
 ## Tests

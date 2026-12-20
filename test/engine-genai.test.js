@@ -110,3 +110,32 @@ test('a model reply without any configured model gives a clear error', async () 
   const engine = new Engine({ sandbox: testSandbox(), llm: new LlmClient({ provider: 'openai', model: '', apiKey: '' }) });
   await assert.rejects(engine.check({ problem: 'x', code: 'var f = function(a) { return a; }' }), /No GenAI model is configured/);
 });
+
+test('an oversized generator (size * 1000) is caught and rewritten', { skip: !hasJava() && 'javac not installed', timeout: 240000 }, async () => {
+  const BIG = `function generate(rng, size) { const n = rng.int(3, size * 1000); return [rng.array(n, () => rng.int(-50, 50))]; }
+function validate(input) { return Array.isArray(input) && input.length === 1 && Array.isArray(input[0]) && input[0].length >= 1 && input[0].length <= 100000; }`;
+  let genCalls = 0;
+  const { fetch } = fakeOpenAI((prompt) => {
+    if (prompt.includes('describe it as JSON')) return '```json\n' + JSON.stringify(SPEC) + '\n```';
+    if (prompt.includes('Use the most direct brute force')) return js(GOOD_REF_A);
+    if (prompt.includes('Use a DIFFERENT method')) return js(GOOD_REF_B);
+    if (prompt.includes('TEST GENERATOR')) {
+      genCalls++;
+      assert.ok(prompt.includes('SIZE RULE'), 'the prompt states the size rule');
+      if (genCalls === 1) return js(BIG);
+      assert.ok(/far too large/.test(prompt), 'the rewrite gets the size problem as feedback');
+      return js(GENERATOR);
+    }
+    if (prompt.includes('Explain the bug')) return JSON.stringify({ en: { summary: 's', why: 'w', fix: 'f' }, hi: { summary: 's', why: 'w', fix: 'f' }, suspectLine: null });
+    throw new Error('unexpected prompt');
+  });
+  const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dc-cache-'));
+  const engine = new Engine({ sandbox: testSandbox(), llm: new LlmClient({ provider: 'openai', apiKey: 't', model: 'fake', fetch, cacheDir }) });
+  const t0 = Date.now();
+  const r = await engine.check({ problem: PROBLEM, code: JAVA, language: 'java', tests: 120 });
+  assert.strictEqual(genCalls, 2);
+  assert.strictEqual(r.verdict, 'BUG_FOUND');
+  assert.ok(r.stats.compared > 100, 'most tests are compared, not skipped (' + r.stats.compared + ')');
+  assert.ok(r.notes.some((n) => /regenerated/.test(n)));
+  assert.ok(Date.now() - t0 < 120000);
+});
