@@ -25,6 +25,7 @@ async function main() {
     apiKey: env.TARGET_API_KEY || config.llm.apiKey,
     baseUrl: env.TARGET_BASE_URL || (env.TARGET_PROVIDER ? '' : config.llm.baseUrl),
     cacheDir: config.llm.cacheDir,
+    maxTokens: Number(env.TARGET_MAX_TOKENS) || 8000,
   });
   if (!target.configured) { console.error('Set TARGET_PROVIDER, TARGET_MODEL and TARGET_API_KEY (or the LLM_* settings) in .env first.'); process.exit(2); }
   console.log(`Model under test: ${target.provider} / ${target.model}`);
@@ -44,8 +45,9 @@ async function main() {
       console.log(`✓ ${p.slug}`);
       made++;
     } catch (e) {
-      console.log(`✗ ${p.slug}: ${e.message}`);
+      console.log(`✗ ${p.slug}: ${e.message.slice(0, 300)}`);
       failed++;
+      if (e.quota) { console.log('\nThe daily free quota of the model under test is used up. Stopping now; run this again after the quota resets.'); break; }
     }
   }
   console.log(`\nDone: ${made} new solutions, ${skipped} skipped, ${failed} failed.`);

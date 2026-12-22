@@ -116,7 +116,9 @@ class LlmClient {
     const text = await res.text();
     if (!res.ok) {
       const err = new LlmError(`LLM API returned HTTP ${res.status}: ${text.slice(0, 400)}`);
-      err.retryable = res.status === 429 || res.status >= 500;
+      // A used-up daily quota will not recover by retrying; only rate spikes and server errors are retried.
+      err.quota = res.status === 429 && /quota|exceeded your current|per day|rate_limit_exceeded.*day/i.test(text);
+      err.retryable = (res.status === 429 && !err.quota) || res.status >= 500;
       throw err;
     }
     try {

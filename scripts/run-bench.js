@@ -78,7 +78,7 @@ async function main() {
       const r = await engine.check({
         problem: p.statement, code: p.code, language: p.meta.language || 'auto', preset,
         tests: a.tests ? Number(a.tests) : 300, seed: a.seed !== undefined ? Number(a.seed) : 2027,
-        explain: !a.replay && llm.configured,
+        explain: !!a.explain && !a.replay && llm.configured, // off by default to save GenAI quota
       });
       if (!preset) saveArtifacts(p.artifactsDir, r);
       writeJson(p.resultFile, compact(r));
@@ -86,6 +86,10 @@ async function main() {
       const f = r.failures && r.failures[0];
       console.log(`[${k + 1}/${problems.length}] ${p.slug.padEnd(34)} ${r.verdict.padEnd(13)} ${((Date.now() - t) / 1000).toFixed(1).padStart(6)}s  ${f ? f.status + ' on ' + f.inputText.replace(/\s+/g, ' ').slice(0, 50) : (r.stats && r.stats.compared ? r.stats.compared + ' tests passed' : '')}${r.speed && r.speed.verdict && r.speed.verdict !== 'ok' ? '  [speed: ' + r.speed.verdict + ']' : ''}`);
     } catch (e) {
+      if (e.quota) {
+        console.log(`[${k + 1}/${problems.length}] ${p.slug}: GenAI daily quota used up. Stopping; run again after it resets (finished problems are kept).`);
+        break;
+      }
       writeJson(p.resultFile, { verdict: 'ERROR', error: e.message, finishedAt: new Date().toISOString() });
       tally.ERROR = (tally.ERROR || 0) + 1;
       console.log(`[${k + 1}/${problems.length}] ${p.slug.padEnd(34)} ERROR  ${e.message}`);
