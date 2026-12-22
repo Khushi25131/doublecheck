@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "openai/gpt-oss-120b",
+  "reasoningEffort": "low",
+  "maxTokens": 6000,
+  "collectedAt": "2026-12-22T20:14:19.038Z",
+  "cached": false,
+  "temperature": 0
+}
