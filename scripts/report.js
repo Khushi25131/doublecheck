@@ -50,7 +50,7 @@ function main() {
 
   const models = new Set(rows.map((r) => {
     const m = readJson(path.join(BENCH, 'problems', r.slug, 'solution.meta.json'), null);
-    return m ? `${m.provider} / ${m.model}` : 'unknown';
+    return m ? `${m.provider} / ${m.model}${m.reasoningEffort ? ' (reasoning effort ' + m.reasoningEffort + ')' : ''}` : 'unknown';
   }));
   const vModels = new Set(rows.map((r) => {
     const prov = readJson(path.join(BENCH, 'problems', r.slug, 'artifacts', 'provenance.json'), null);

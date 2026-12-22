@@ -86,3 +86,21 @@ test('unconfigured client explains what to set', async () => {
   assert.strictEqual(c.configured, false);
   await assert.rejects(c.complete({ system: 's', prompt: 'p' }), /LLM_PROVIDER, LLM_MODEL and LLM_API_KEY/);
 });
+
+test('extractCode picks the real solution when a reply has several Java blocks', () => {
+  const reply = 'Notation:\n```java\nLsm[i] - index of the nearest smaller element\n```\nCode:\n```java\nclass Solution {\n  public int f(int[] a) { return 0; }\n}\n```\nDone.';
+  const code = extractCode(reply, ['java'], /class\s+Solution/);
+  assert.ok(code.startsWith('class Solution'));
+  assert.ok(extractCode(reply, ['java']).startsWith('class Solution'), 'without a pattern the longest block wins');
+});
+
+test('reasoning effort is sent, kept in the cache key, and a cut-off answer is an error', async () => {
+  let body;
+  const fetch = async (url, init) => { body = JSON.parse(init.body); return { ok: true, status: 200, text: async () => JSON.stringify({ choices: [{ finish_reason: 'length', message: { content: 'half an ans' } }] }) }; };
+  const dir = tmp();
+  const c = new LlmClient({ provider: 'openai', apiKey: 'k', model: 'm', fetch, cacheDir: dir, reasoningEffort: 'low', maxTokens: 6000 });
+  await assert.rejects(c.complete({ system: 's', prompt: 'p' }), (e) => e.truncated === true && /cut off at the 6000-token limit/.test(e.message));
+  assert.strictEqual(body.reasoning_effort, 'low');
+  const plain = new LlmClient({ provider: 'openai', apiKey: 'k', model: 'm', cacheDir: dir });
+  assert.notStrictEqual(c.cacheKey({ system: 's', prompt: 'p', temperature: 0.2 }), plain.cacheKey({ system: 's', prompt: 'p', temperature: 0.2 }));
+});

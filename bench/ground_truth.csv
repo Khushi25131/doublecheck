@@ -1,2 +1,5 @@
 # One row per benchmark problem. judge_verdict = what the online judge said about the MODEL'S solution: AC, WA, TLE, RE, MLE or CE.
 slug,judge_verdict,submission_url,notes
+lc-w533-q2,,,
+lc-w533-q3,,,
+lc-w533-q4,,,

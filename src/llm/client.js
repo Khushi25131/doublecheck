@@ -35,6 +35,8 @@ class LlmClient {
     this.cacheDir = o.cacheDir || path.resolve(process.cwd(), '.cache', 'llm');
     this.timeoutMs = o.timeoutMs || 180000;
     this.maxTokens = o.maxTokens || 8000;
+    // Optional reasoning effort for reasoning models on OpenAI-compatible APIs (e.g. low | medium | high).
+    this.reasoningEffort = o.reasoningEffort || '';
     this.fetch = o.fetch || globalThis.fetch;
     this.stats = { calls: 0, cacheHits: 0 };
   }
@@ -49,7 +51,9 @@ class LlmClient {
   }
 
   cacheKey(req) {
-    return crypto.createHash('sha256').update(JSON.stringify([this.provider, this.model, req.system, req.prompt, req.temperature, req.tag || ''])).digest('hex');
+    const parts = [this.provider, this.model, req.system, req.prompt, req.temperature, req.tag || ''];
+    if (this.reasoningEffort) parts.push('reasoning:' + this.reasoningEffort);
+    return crypto.createHash('sha256').update(JSON.stringify(parts)).digest('hex');
   }
 
   readCache(key) {
@@ -134,6 +138,7 @@ class LlmClient {
         model: this.model, max_tokens: this.maxTokens, temperature: r.temperature, system: r.system,
         messages: [{ role: 'user', content: r.prompt }],
       });
+      if (j.stop_reason === 'max_tokens') throw truncated(this.maxTokens);
       const text = (j.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
       if (!text) throw new LlmError('Empty response from Anthropic API');
       return text;
@@ -145,6 +150,7 @@ class LlmClient {
         contents: [{ role: 'user', parts: [{ text: r.prompt }] }],
         generationConfig: { temperature: r.temperature, maxOutputTokens: this.maxTokens },
       });
+      if (((j.candidates || [])[0] || {}).finishReason === 'MAX_TOKENS') throw truncated(this.maxTokens);
       const parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
       const text = parts.map((p) => p.text || '').join('');
       if (!text) throw new LlmError('Empty response from Gemini API' + (j.promptFeedback ? ': ' + JSON.stringify(j.promptFeedback) : ''));
@@ -155,6 +161,7 @@ class LlmClient {
       model: this.model, temperature: r.temperature, max_tokens: this.maxTokens,
       messages: [{ role: 'system', content: r.system }, { role: 'user', content: r.prompt }],
     };
+    if (this.reasoningEffort) body.reasoning_effort = this.reasoningEffort;
     let j;
     for (let k = 0; ; k++) {
       try {
@@ -168,6 +175,7 @@ class LlmClient {
         throw e;
       }
     }
+    if (((j.choices || [])[0] || {}).finish_reason === 'length') throw truncated(this.maxTokens);
     const msg = ((j.choices || [])[0] || {}).message || {};
     const text = typeof msg.content === 'string' ? msg.content : Array.isArray(msg.content) ? msg.content.map((c) => c.text || '').join('') : '';
     if (!text) throw new LlmError('Empty response from the chat completions API');
@@ -175,15 +183,30 @@ class LlmClient {
   }
 }
 
-/** Pull the first fenced code block (preferring the given languages). */
-function extractCode(text, langs = ['javascript', 'js']) {
+function truncated(maxTokens) {
+  const e = new LlmError(`The model's answer was cut off at the ${maxTokens}-token limit before it finished. Use a lower reasoning effort or a higher max-tokens setting.`);
+  e.truncated = true;
+  return e;
+}
+
+/**
+ * Pull the code out of a model reply. Replies can contain several fenced blocks
+ * (notes, examples, the real program), so: prefer blocks in the given languages,
+ * then blocks that match `mustInclude` (e.g. /class Solution/), then the longest one.
+ */
+function extractCode(text, langs = ['javascript', 'js'], mustInclude = null) {
   const re = /```([\w+-]*)[ \t]*\n([\s\S]*?)```/g;
   const blocks = [];
   let m;
   while ((m = re.exec(text))) blocks.push({ lang: m[1].toLowerCase(), code: m[2] });
   if (!blocks.length) return text.trim();
-  const pref = blocks.find((b) => langs.includes(b.lang));
-  return (pref || blocks.sort((a, b) => b.code.length - a.code.length)[0]).code.trim();
+  const longest = (list) => list.slice().sort((a, b) => b.code.length - a.code.length)[0];
+  const inLang = blocks.filter((b) => langs.includes(b.lang));
+  if (mustInclude) {
+    const hit = longest(inLang.filter((b) => mustInclude.test(b.code))) || longest(blocks.filter((b) => mustInclude.test(b.code)));
+    if (hit) return hit.code.trim();
+  }
+  return (longest(inLang) || longest(blocks)).code.trim();
 }
 
 /** Pull a JSON object out of a model reply (fenced or bare). */
