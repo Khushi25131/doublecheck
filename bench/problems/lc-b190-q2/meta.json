@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b190-q2",
+  "title": "4035. Maximum Valid Split Positions I",
+  "url": "https://leetcode.com/problems/maximum-valid-split-positions-i/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-190",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b194-q2",
+  "title": "4089. Count Subarrays With Loose Bounds",
+  "url": "https://leetcode.com/problems/count-subarrays-with-loose-bounds/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-194",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

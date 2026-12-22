@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w512-q4",
+  "title": "4003. Minimum Cost Path with Alternating Directions III",
+  "url": "https://leetcode.com/problems/minimum-cost-path-with-alternating-directions-iii/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-512",
+  "question": 4,
+  "difficulty": "hard",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

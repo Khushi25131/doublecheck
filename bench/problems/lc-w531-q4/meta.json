@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w531-q4",
+  "title": "4137. Sort Array Using Prefix Reversals II",
+  "url": "https://leetcode.com/problems/sort-array-using-prefix-reversals-ii/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-531",
+  "question": 4,
+  "difficulty": "hard",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

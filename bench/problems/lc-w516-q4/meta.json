@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w516-q4",
+  "title": "4033. Valid K-Unique Subarrays I",
+  "url": "https://leetcode.com/problems/valid-k-unique-subarrays-i/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-516",
+  "question": 4,
+  "difficulty": "hard",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

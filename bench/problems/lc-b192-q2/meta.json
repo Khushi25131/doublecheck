@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b192-q2",
+  "title": "4062. Transform Array Using Pair Operations",
+  "url": "https://leetcode.com/problems/transform-array-using-pair-operations/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-192",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

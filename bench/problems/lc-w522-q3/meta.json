@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w522-q3",
+  "title": "4072. Maximum Alternating Subarray Sum With One Deletion",
+  "url": "https://leetcode.com/problems/maximum-alternating-subarray-sum-with-one-deletion/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-522",
+  "question": 3,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

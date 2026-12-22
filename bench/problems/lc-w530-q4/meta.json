@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w530-q4",
+  "title": "4128. Weighted Range Sum Queries",
+  "url": "https://leetcode.com/problems/weighted-range-sum-queries/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-530",
+  "question": 4,
+  "difficulty": "hard",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

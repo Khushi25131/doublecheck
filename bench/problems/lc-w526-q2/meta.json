@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w526-q2",
+  "title": "4098. Minimize the Maximum Value of GCD-Connected Array",
+  "url": "https://leetcode.com/problems/minimize-the-maximum-value-of-gcd-connected-array/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-526",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b191-q2",
+  "title": "4049. Count Values With Equally Spaced Occurrences II",
+  "url": "https://leetcode.com/problems/count-values-with-equally-spaced-occurrences-ii/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-191",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

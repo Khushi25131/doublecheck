@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b187-q3",
+  "title": "3994. Minimum Adjacent Swaps to Partition Array",
+  "url": "https://leetcode.com/problems/minimum-adjacent-swaps-to-partition-array/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-187",
+  "question": 3,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

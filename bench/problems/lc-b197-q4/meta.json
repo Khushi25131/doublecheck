@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b197-q4",
+  "title": "4133. Longest Mirror Subsequence",
+  "url": "https://leetcode.com/problems/longest-mirror-subsequence/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-197",
+  "question": 4,
+  "difficulty": "hard",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

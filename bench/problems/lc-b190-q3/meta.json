@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b190-q3",
+  "title": "4036. Lexicographically Largest String After Pair Transformations",
+  "url": "https://leetcode.com/problems/lexicographically-largest-string-after-pair-transformations/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-190",
+  "question": 3,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

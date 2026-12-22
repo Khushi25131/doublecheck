@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w518-q2",
+  "title": "4044. Count Good Cyclic Rotations",
+  "url": "https://leetcode.com/problems/count-good-cyclic-rotations/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-518",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

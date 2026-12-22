@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w521-q3",
+  "title": "4067. Longest Subarray With Restricted Pair Sums",
+  "url": "https://leetcode.com/problems/longest-subarray-with-restricted-pair-sums/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-521",
+  "question": 3,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

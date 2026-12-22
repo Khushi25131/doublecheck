@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w512-q2",
+  "title": "4001. Aggregate Two Time Series",
+  "url": "https://leetcode.com/problems/aggregate-two-time-series/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-512",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

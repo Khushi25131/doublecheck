@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b198-q4",
+  "title": "4147. Sum of Subarray Extremum Ratios II",
+  "url": "https://leetcode.com/problems/sum-of-subarray-extremum-ratios-ii/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-198",
+  "question": 4,
+  "difficulty": "hard",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

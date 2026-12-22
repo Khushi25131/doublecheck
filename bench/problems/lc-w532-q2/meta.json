@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w532-q2",
+  "title": "4140. Count Pairs With Equal Digit Sum and Index Gap",
+  "url": "https://leetcode.com/problems/count-pairs-with-equal-digit-sum-and-index-gap/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-532",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

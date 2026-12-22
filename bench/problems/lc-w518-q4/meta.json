@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w518-q4",
+  "title": "4046. Minimum Cost Path With At Most K Turns",
+  "url": "https://leetcode.com/problems/minimum-cost-path-with-at-most-k-turns/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-518",
+  "question": 4,
+  "difficulty": "hard",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

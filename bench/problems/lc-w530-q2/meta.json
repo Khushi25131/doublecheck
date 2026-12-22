@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w530-q2",
+  "title": "4126. Count Valid K-Distance Strings",
+  "url": "https://leetcode.com/problems/count-valid-k-distance-strings/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-530",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

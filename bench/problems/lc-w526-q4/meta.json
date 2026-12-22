@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w526-q4",
+  "title": "4100. Minimum Cost Path With Even XOR Parity",
+  "url": "https://leetcode.com/problems/minimum-cost-path-with-even-xor-parity/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-526",
+  "question": 4,
+  "difficulty": "hard",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b192-q3",
+  "title": "4063. Longest Subarray Divisible by K with At Most One Negation I",
+  "url": "https://leetcode.com/problems/longest-subarray-divisible-by-k-with-at-most-one-negation-i/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-192",
+  "question": 3,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

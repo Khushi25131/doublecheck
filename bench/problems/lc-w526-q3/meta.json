@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w526-q3",
+  "title": "4099. Minimum Operations to Sort With Locked Indices",
+  "url": "https://leetcode.com/problems/minimum-operations-to-sort-with-locked-indices/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-526",
+  "question": 3,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

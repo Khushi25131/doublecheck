@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b198-q2",
+  "title": "4145. Count Subarrays With Exactly Two Equal Endpoints",
+  "url": "https://leetcode.com/problems/count-subarrays-with-exactly-two-equal-endpoints/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-198",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

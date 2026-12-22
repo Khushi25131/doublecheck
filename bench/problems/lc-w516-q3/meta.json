@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w516-q3",
+  "title": "4032. Longest Subarray With at Most K Distinct Prime Factors",
+  "url": "https://leetcode.com/problems/longest-subarray-with-at-most-k-distinct-prime-factors/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-516",
+  "question": 3,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

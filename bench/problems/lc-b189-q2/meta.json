@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b189-q2",
+  "title": "4021. Minimum Operations to Make a Rotated Palindrome I",
+  "url": "https://leetcode.com/problems/minimum-operations-to-make-a-rotated-palindrome-i/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-189",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

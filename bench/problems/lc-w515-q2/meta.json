@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w515-q2",
+  "title": "4025. Minimize the Maximum Waiting Time at Synchronized Traffic Lights",
+  "url": "https://leetcode.com/problems/minimize-the-maximum-waiting-time-at-synchronized-traffic-lights/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-515",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

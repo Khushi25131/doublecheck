@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w511-q2",
+  "title": "3997. Count Dominant Nodes in a Binary Tree",
+  "url": "https://leetcode.com/problems/count-dominant-nodes-in-a-binary-tree/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-511",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

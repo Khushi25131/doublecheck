@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w525-q2",
+  "title": "4093. Maximize Sum After At Most K Digit Rearrangements",
+  "url": "https://leetcode.com/problems/maximize-sum-after-at-most-k-digit-rearrangements/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-525",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

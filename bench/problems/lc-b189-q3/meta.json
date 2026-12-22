@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b189-q3",
+  "title": "4022. K-th Digit in Infinite String",
+  "url": "https://leetcode.com/problems/k-th-digit-in-infinite-string/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-189",
+  "question": 3,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

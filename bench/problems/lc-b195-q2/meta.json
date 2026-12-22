@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b195-q2",
+  "title": "4103. Remove Elements by Type and Color",
+  "url": "https://leetcode.com/problems/remove-elements-by-type-and-color/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-195",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b196-q2",
+  "title": "4117. Minimum Range After Sum Operations",
+  "url": "https://leetcode.com/problems/minimum-range-after-sum-operations/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-196",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

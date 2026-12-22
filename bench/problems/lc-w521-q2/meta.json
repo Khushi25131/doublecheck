@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w521-q2",
+  "title": "4066. Maximum Equal Adjacent Pairs After at Most One Replacement",
+  "url": "https://leetcode.com/problems/maximum-equal-adjacent-pairs-after-at-most-one-replacement/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-521",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

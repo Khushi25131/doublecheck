@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b193-q4",
+  "title": "4077. Minimize Inversions in a Prefix Tree",
+  "url": "https://leetcode.com/problems/minimize-inversions-in-a-prefix-tree/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-193",
+  "question": 4,
+  "difficulty": "hard",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

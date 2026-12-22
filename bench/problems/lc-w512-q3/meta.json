@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w512-q3",
+  "title": "4002. Count Valid Sequences",
+  "url": "https://leetcode.com/problems/count-valid-sequences/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-512",
+  "question": 3,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

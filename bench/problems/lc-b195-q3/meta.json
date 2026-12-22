@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b195-q3",
+  "title": "4104. Count Valid Substrings II",
+  "url": "https://leetcode.com/problems/count-valid-substrings-ii/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-195",
+  "question": 3,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

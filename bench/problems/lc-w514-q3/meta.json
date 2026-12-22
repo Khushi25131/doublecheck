@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w514-q3",
+  "title": "4016. Maximum Area of Two Non-Overlapping Square Submatrices",
+  "url": "https://leetcode.com/problems/maximum-area-of-two-non-overlapping-square-submatrices/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-514",
+  "question": 3,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

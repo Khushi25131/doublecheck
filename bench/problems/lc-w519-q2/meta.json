@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w519-q2",
+  "title": "4053. Minimum Operations to Make Every Element Palindromic",
+  "url": "https://leetcode.com/problems/minimum-operations-to-make-every-element-palindromic/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-519",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "lc-b193-q2",
+  "title": "4075. Longest Resilient Subarray I",
+  "url": "https://leetcode.com/problems/longest-resilient-subarray-i/",
+  "source": "leetcode.com",
+  "contest": "biweekly-contest-193",
+  "question": 2,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}

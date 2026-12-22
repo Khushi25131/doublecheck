@@ -1,0 +1,12 @@
+{
+  "slug": "lc-w525-q3",
+  "title": "4094. Count Frequency Staircase Subarrays I",
+  "url": "https://leetcode.com/problems/count-frequency-staircase-subarrays-i/",
+  "source": "leetcode.com",
+  "contest": "weekly-contest-525",
+  "question": 3,
+  "difficulty": "medium",
+  "date": "",
+  "language": "java",
+  "ioMode": "fn"
+}
