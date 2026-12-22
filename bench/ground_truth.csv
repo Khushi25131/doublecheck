@@ -1,5 +1,5 @@
 # One row per benchmark problem. judge_verdict = what the online judge said about the MODEL'S solution: AC, WA, TLE, RE, MLE or CE.
 slug,judge_verdict,submission_url,notes
-lc-w533-q2,,,
-lc-w533-q3,,,
-lc-w533-q4,,,
+lc-w533-q2,AC,https://leetcode.com/problems/sum-of-subarray-extremum-ratios-iii/submissions/2222874670/,
+lc-w533-q3,AC,https://leetcode.com/problems/count-good-arrays/submissions/2222874891/,
+lc-w533-q4,TLE,https://leetcode.com/problems/sum-of-subarray-extremum-ratios-iv/submissions/2222875127/,

@@ -1,0 +1,29 @@
+{
+  "createdAt": "2026-12-22T20:08:05.597Z",
+  "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "modelB": "gemini-3.5-flash",
+    "used": {
+      "spec": "gemini-3.5-flash-lite",
+      "refA": "gemini-3.5-flash-lite",
+      "refB": "gemini-3.5-flash",
+      "generator": "gemini-3.5-flash-lite"
+    },
+    "preset": false
+  },
+  "references": {
+    "A": {
+      "status": "verified",
+      "fixes": 0,
+      "usable": true
+    },
+    "B": {
+      "status": "verified",
+      "fixes": 0,
+      "usable": true
+    },
+    "agreement": 1
+  },
+  "notes": []
+}

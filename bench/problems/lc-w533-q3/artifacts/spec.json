@@ -1,0 +1,55 @@
+{
+  "title": "Count Good Arrays",
+  "ioMode": "fn",
+  "functionName": "countGoodArrays",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returnType": "int",
+  "inPlaceParam": null,
+  "inputFormat": "An array of integers nums.",
+  "outputFormat": "An integer representing the number of distinct good arrays modulo 10^9 + 7.",
+  "constraints": [
+    "1 <= n == nums.length <= 10^5",
+    "1 <= nums[i] <= 100"
+  ],
+  "samples": [
+    {
+      "input": [
+        [
+          1,
+          100,
+          3
+        ]
+      ],
+      "output": 5
+    },
+    {
+      "input": [
+        [
+          100,
+          1,
+          2
+        ]
+      ],
+      "output": 4
+    },
+    {
+      "input": [
+        [
+          2,
+          100,
+          2
+        ]
+      ],
+      "output": 9
+    }
+  ],
+  "comparison": "exact",
+  "caseInsensitive": false,
+  "multipleValidAnswers": false,
+  "timeLimitMs": 2000
+}

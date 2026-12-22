@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-12-22T20:06:31.707Z",
+  "modelUnderTest": [
+    "openai / openai/gpt-oss-120b (reasoning effort low)"
+  ],
+  "doublecheckModels": [
+    "gemini / gemini-3.5-flash-lite + qwen/qwen3.8-27b",
+    "gemini / gemini-3.5-flash-lite + gemini-3.5-flash"
+  ],
+  "problems": 3,
+  "judged": 3,
+  "buggy": 1,
+  "correct": 2,
+  "catchRateAll": {
+    "caught": 1,
+    "of": 1,
+    "rate": 1,
+    "ci95": [
+      0.20654329147389294,
+      1
+    ]
+  },
+  "catchRateWrongOrCrash": {
+    "caught": 0,
+    "of": 0,
+    "rate": null,
+    "ci95": [
+      0,
+      0
+    ]
+  },
+  "catchRateTooSlow": {
+    "caught": 1,
+    "of": 1
+  },
+  "falseAlarms": {
+    "count": 0,
+    "of": 2,
+    "rate": 0,
+    "ci95": [
+      0,
+      0.6576280471103807
+    ]
+  },
+  "speedWarningsOnAccepted": 0,
+  "unsure": 0,
+  "buggyButPassedExamples": {
+    "count": 1,
+    "caught": 1
+  },
+  "rows": [
+    {
+      "slug": "lc-w533-q2",
+      "judge": "AC",
+      "verdict": "NO_BUG_FOUND",
+      "speed": "ok",
+      "failure": null
+    },
+    {
+      "slug": "lc-w533-q3",
+      "judge": "AC",
+      "verdict": "NO_BUG_FOUND",
+      "speed": "ok",
+      "failure": null
+    },
+    {
+      "slug": "lc-w533-q4",
+      "judge": "TLE",
+      "verdict": "NO_BUG_FOUND",
+      "speed": "slow",
+      "failure": null
+    }
+  ]
+}

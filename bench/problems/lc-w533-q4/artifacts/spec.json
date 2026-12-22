@@ -1,0 +1,53 @@
+{
+  "title": "Sum of Subarray Extremum Ratios IV",
+  "ioMode": "fn",
+  "functionName": "extremumRatioSum",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returnType": "long",
+  "inPlaceParam": null,
+  "inputFormat": "An integer array nums given as a JSON array.",
+  "outputFormat": "A long integer representing the sum of the extremum ratios of all subarrays.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^5",
+    "All integers in nums are distinct."
+  ],
+  "samples": [
+    {
+      "input": [
+        [
+          2,
+          5,
+          3
+        ]
+      ],
+      "output": 8
+    },
+    {
+      "input": [
+        [
+          2,
+          10
+        ]
+      ],
+      "output": 7
+    },
+    {
+      "input": [
+        [
+          1
+        ]
+      ],
+      "output": 1
+    }
+  ],
+  "comparison": "exact",
+  "caseInsensitive": false,
+  "multipleValidAnswers": false,
+  "timeLimitMs": 2000
+}

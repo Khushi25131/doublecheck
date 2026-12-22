@@ -1,0 +1,90 @@
+{
+  "verdict": "NO_BUG_FOUND",
+  "language": "java",
+  "ioMode": "fn",
+  "functionName": "extremumRatioSum",
+  "seed": 2027,
+  "failureCount": 0,
+  "failures": [],
+  "passedStatementExamples": true,
+  "compileError": null,
+  "speed": {
+    "checked": true,
+    "limitMs": 2000,
+    "findings": [
+      {
+        "testId": "M1",
+        "kind": "slow",
+        "ms": 3887,
+        "message": "Took 3887 ms on a maximum-size input (limit 2000 ms)."
+      }
+    ],
+    "maxMs": 3887,
+    "verdict": "slow"
+  },
+  "references": {
+    "A": {
+      "status": "verified",
+      "fixes": 0,
+      "usable": true
+    },
+    "B": {
+      "status": "verified",
+      "fixes": 0,
+      "usable": true
+    },
+    "agreement": 1
+  },
+  "stats": {
+    "tests": {
+      "sample": 3,
+      "edge": 10,
+      "random": 257,
+      "total": 270
+    },
+    "maxTests": 1,
+    "droppedInvalid": 0,
+    "droppedOversized": 0,
+    "generatorErrors": 0,
+    "compared": 270,
+    "passed": 270,
+    "failed": 0,
+    "inconclusive": 0,
+    "skipped": 0,
+    "bothOk": 270,
+    "refAgree": 270,
+    "failsByStatus": {
+      "WA": 0,
+      "RE": 0,
+      "TLE": 0,
+      "OLE": 0
+    }
+  },
+  "explanation": null,
+  "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "modelB": "gemini-3.5-flash",
+    "used": {
+      "spec": null,
+      "refA": null,
+      "refB": null,
+      "generator": null
+    },
+    "preset": true
+  },
+  "sandbox": {
+    "kind": "docker",
+    "isolated": true,
+    "image": "doublecheck-sandbox",
+    "note": "",
+    "limits": {
+      "memMbPerProcess": 384,
+      "cpus": 1.5,
+      "network": "none"
+    }
+  },
+  "notes": [],
+  "totalMs": 7404,
+  "finishedAt": "2026-12-22T20:09:50.819Z"
+}

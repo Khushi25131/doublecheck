@@ -1,0 +1,83 @@
+{
+  "verdict": "NO_BUG_FOUND",
+  "language": "java",
+  "ioMode": "fn",
+  "functionName": "extremumRatioSum",
+  "seed": 2027,
+  "failureCount": 0,
+  "failures": [],
+  "passedStatementExamples": true,
+  "compileError": null,
+  "speed": {
+    "checked": true,
+    "limitMs": 2000,
+    "findings": [],
+    "maxMs": 21,
+    "verdict": "ok"
+  },
+  "references": {
+    "A": {
+      "status": "verified",
+      "fixes": 0,
+      "usable": true
+    },
+    "B": {
+      "status": "verified",
+      "fixes": 0,
+      "usable": true
+    },
+    "agreement": 1
+  },
+  "stats": {
+    "tests": {
+      "sample": 3,
+      "edge": 15,
+      "random": 261,
+      "total": 279
+    },
+    "maxTests": 1,
+    "droppedInvalid": 0,
+    "droppedOversized": 0,
+    "generatorErrors": 0,
+    "compared": 279,
+    "passed": 279,
+    "failed": 0,
+    "inconclusive": 0,
+    "skipped": 0,
+    "bothOk": 279,
+    "refAgree": 279,
+    "failsByStatus": {
+      "WA": 0,
+      "RE": 0,
+      "TLE": 0,
+      "OLE": 0
+    }
+  },
+  "explanation": null,
+  "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "modelB": "gemini-3.5-flash",
+    "used": {
+      "spec": "gemini-3.5-flash-lite",
+      "refA": "gemini-3.5-flash-lite",
+      "refB": "gemini-3.5-flash",
+      "generator": "gemini-3.5-flash-lite"
+    },
+    "preset": false
+  },
+  "sandbox": {
+    "kind": "docker",
+    "isolated": true,
+    "image": "doublecheck-sandbox",
+    "note": "",
+    "limits": {
+      "memMbPerProcess": 384,
+      "cpus": 1.5,
+      "network": "none"
+    }
+  },
+  "notes": [],
+  "totalMs": 45296,
+  "finishedAt": "2026-12-22T20:08:05.597Z"
+}
